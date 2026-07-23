@@ -1,0 +1,147 @@
+/* ─────────────────────────────────────────────────────────────
+   HAPPYOUR #01 — keynote-stage v2 (디자인 패스)
+   그리드: 좌측 기준선 160px 고정 · 세로는 mid(중앙) / top(280px) 2모드
+   배경: 순백 / bg-light(코랄 글로우) / bg-dark / 풀블리드 일러스트
+   ───────────────────────────────────────────────────────────── */
+:root {
+  --paper: #FFFFFF;
+  --ink: #111113;
+  --coral: #F2662E;  /* 주황 — 07-24 사용자 지정 (구 #FC1C49) */
+  --mist: #6E6E76;
+  --hair: #E6E6E9;
+  --stage-ink: #FFFFFF;
+  --stage-mist: #A2A2AA;
+  --sans: 'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', system-ui, sans-serif;
+  --gx: 160px;             /* 좌측 기준선 — 전 슬라이드 공통 */
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body {
+  width: 1920px; height: 1080px; overflow: hidden;
+  background: var(--paper); color: var(--ink); font-family: var(--sans);
+  word-break: keep-all; overflow-wrap: normal; line-break: strict;
+  -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums;
+}
+
+/* ── 슬라이드 골격: 좌측 기준선 고정, 세로 2모드 ── */
+.slide {
+  width: 1920px; height: 1080px; position: relative;
+  padding: 280px var(--gx) 120px;
+  display: flex; flex-direction: column;
+}
+.slide.mid { justify-content: center; padding-top: 0; padding-bottom: 0; }
+
+/* 배경 레이어 — z0, 콘텐츠는 z1 (body 배경 위·콘텐츠 아래) */
+.bg { position: absolute; inset: 0; width: 1920px; height: 1080px; object-fit: cover; z-index: 0; }
+.slide > *:not(.bg):not(.foot):not(.pageno):not(.scrim):not(.line) { position: relative; z-index: 1; }
+.slide > .foot, .slide > .pageno, .slide > .scrim, .slide > .line { z-index: 1; }
+.slide > .scrim { z-index: 1; } .slide > .line { z-index: 2; }
+
+/* 다크 무대 — 확정 디자인상 암전 2장(10 비밀 · 14 Q&A)에만 적용 */
+.slide.stage { background: #101012; color: var(--stage-ink); }
+.slide.stage .sub { color: var(--stage-mist); }
+
+
+/* ── 타이포 스케일 (5단 고정 — 슬라이드당 3종 이하 사용) ── */
+.display  { font-size: 150px; font-weight: 800; line-height: 1.14; letter-spacing: -0.04em; }
+.hero     { font-size: 120px; font-weight: 800; line-height: 1.18; letter-spacing: -0.035em; }
+.headline { font-size: 92px;  font-weight: 800; line-height: 1.18; letter-spacing: -0.03em; }
+.stat     { font-size: 300px; font-weight: 800; line-height: 0.92; letter-spacing: -0.05em; }
+.note     { font-size: 34px;  font-weight: 400; line-height: 1.5; color: #A2A2A9; }
+.coral    { color: var(--coral); }
+.q-mark   { color: var(--coral); font-weight: 800; }
+
+/* 아이브로우 — 제목 위 작은 라벨 */
+.eyebrow { font-size: 40px; font-weight: 600; color: var(--mist); letter-spacing: 0.01em; margin-bottom: 44px; }
+.slide.stage .eyebrow { color: var(--stage-mist); }
+
+/* ── 불릿 시스템 (전 콘텐츠 슬라이드 공통) ── */
+.bullets { list-style: none; display: flex; flex-direction: column; gap: 52px; }
+.bullets li {
+  font-size: 54px; font-weight: 500; line-height: 1.42; color: var(--ink);
+  padding-left: 66px; position: relative;
+}
+.bullets li::before {
+  content: ''; position: absolute; left: 0; top: 0.52em;
+  width: 34px; height: 7px; background: var(--coral); border-radius: 4px;
+}
+.bullets li b { font-weight: 800; }
+.bullets li .dim { color: var(--mist); font-weight: 400; }
+
+/* ── 표지 ── */
+.cover-eyebrow { font-size: 38px; font-weight: 600; color: var(--mist); margin-bottom: 60px; letter-spacing: 0.02em; }
+.cover-by { margin-top: 100px; font-size: 46px; font-weight: 600; color: var(--mist); }
+.cover-by b { color: var(--ink); font-weight: 800; }
+
+/* ── 인물 (텍스트 좌 · 카드 우) ── */
+.who { display: flex; align-items: center; gap: 120px; height: 100%; }
+.who .txt { flex: 1; }
+.who .name { font-size: 100px; font-weight: 800; letter-spacing: -0.032em; margin-bottom: 72px; }
+.who .bullets li { font-size: 50px; }
+.who img {
+  flex: none; width: 560px; border-radius: 12px;
+  border: 1px solid var(--hair); box-shadow: 0 32px 90px rgba(0,0,0,.12);
+}
+
+/* ── 거대 숫자 ── */
+.stat-label { font-size: 52px; font-weight: 500; color: var(--mist); margin-bottom: 40px; }
+.stat-row { display: flex; align-items: baseline; gap: 90px; }
+.stat-vs { font-size: 58px; font-weight: 500; color: var(--mist); }
+
+/* ── 손들기 폴 (중앙 2행) ── */
+.poll { text-align: center; font-size: 96px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.55; }
+.poll i { font-style: normal; color: var(--hair); font-weight: 300; padding: 0 28px; }
+
+/* ── 풀블리드 + 화이트 스크림 ── */
+.slide.bleed { padding: 0; }
+.slide.bleed .scrim {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 470px;
+  background: linear-gradient(to top, rgba(255,255,255,.97) 32%, rgba(255,255,255,0));
+}
+.slide.bleed .line {
+  position: absolute; left: var(--gx); bottom: 120px;
+  font-size: 112px; font-weight: 800; letter-spacing: -0.032em; color: var(--ink);
+}
+
+/* ── 한계 리스트 ── */
+.limits-land { margin-top: 84px; font-size: 68px; font-weight: 800; letter-spacing: -0.025em; color: var(--coral); }
+
+/* ── 클로드코드 + 루프 ── */
+.loop-wrap { display: flex; align-items: center; gap: 100px; height: 100%; }
+.loop-wrap .txt { flex: 1; }
+.loop-wrap h2 { margin-bottom: 64px; }
+.loop-wrap .bullets li { font-size: 50px; }
+.loop-img { flex: none; width: 730px; height: 730px; object-fit: contain; }
+
+/* ── 링크 (세로 스택: URL 위 · 설명 아래) ── */
+.links { display: flex; flex-direction: column; margin-top: 20px; }
+.link-row { padding: 38px 0; border-bottom: 1px solid var(--hair); }
+.link-row:last-child { border-bottom: 0; }
+.link-row .url { font-size: 62px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 14px; }
+.link-row .what { font-size: 38px; font-weight: 400; color: var(--mist); }
+
+/* ── Q&A ── */
+.qa-sub { margin-top: 56px; font-size: 52px; font-weight: 500; }
+
+/* ── 각주·페이지 ── */
+.foot {
+  position: absolute; left: var(--gx); right: var(--gx); bottom: 58px;
+  font-size: 33px; font-weight: 400; color: #A6A6AD; line-height: 1.45;
+}
+.pageno {
+  position: absolute; right: var(--gx); bottom: 58px;
+  font-size: 30px; font-weight: 600; color: #C2C2C8; font-variant-numeric: tabular-nums;
+}
+.slide.stage .pageno { color: #4A4A50; }
+
+/* ── 진입 모션 ── */
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+.slide > *:not(.bg):not(.scrim) { animation: rise .45s cubic-bezier(.2,.7,.3,1) both; }
+.slide > *:nth-child(3) { animation-delay: .08s; }
+.slide > *:nth-child(4) { animation-delay: .16s; }
+@media (prefers-reduced-motion: reduce) { .slide > * { animation: none !important; } }
+
+@media print {
+  @page { size: 1920px 1080px; margin: 0; }
+  html, body { overflow: visible; }
+  .slide > * { animation: none !important; }
+}

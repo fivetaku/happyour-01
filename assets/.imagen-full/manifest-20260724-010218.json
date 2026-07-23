@@ -1,0 +1,14 @@
+{
+  "codex_version": "codex-cli 0.145.0",
+  "feature_flag_state": "true",
+  "intent": "프리미엄 프레젠테이션용 추상 배경. 순흑에 가까운 아주 어두운 차콜(#101012) 바탕. 오른쪽 상단에서 은은하게 번지는 빛은 반드시 따뜻한 주황색·귤색(#F2662E, 탠저린 오렌지)이어야 한다 — 빨간색·적색·크림슨 절대 금지, 노을빛 주황. 미세한 입자 질감. 글자·도형·오브젝트 없음. 무대 조명이 꺼진 듯한 절제된 고급스러움",
+  "mode": "G",
+  "aspect": "16:9",
+  "quality": "high",
+  "target_path": "/Users/chulrolee/axwith-lecture/decks/happyour-01/assets/bg-dark.png",
+  "prompt_path": "/Users/chulrolee/axwith-lecture/decks/happyour-01/assets/.imagen-full/prompt-20260724-010218.md",
+  "sha1": "a3bf74ae2bc8396691dbbf5f038197890ec33ae1",
+  "file_info": "PNG image data, 1672 x 941, 8-bit/color RGB, non-interlaced",
+  "exit_code": 0,
+  "source": "session rollout (/Users/chulrolee/.codex/sessions/2026/07/24/rollout-2026-07-24T01-02-18-019f8fb6-a261-7931-948a-45b9c896f63f.jsonl)"
+}

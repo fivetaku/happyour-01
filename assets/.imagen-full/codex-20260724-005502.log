@@ -1,0 +1,4 @@
+Reading additional input from stdin...
+2026-07-23T15:56:29.539847Z ERROR codex_core::tools::router: error=LSP diagnostics after editing /Users/chulrolee/axwith-lecture/decks/happyour-01/assets/.imagen-full/manifest-20260724-005502.json:
+
+LSP server 'biome' (.ts, .tsx, .js, .jsx, .mjs, .cjs, .mts, .cts, .json, .jsonc, .vue, .astro, .svelte, .css, .graphql, .gql, .html) is NOT INSTALLED; user previously declined installation — proceed without LSP.

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8">
+<title>05 · 장면① 신년사</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@latest/dist/web/variable/pretendardvariable.css">
+<link rel="stylesheet" href="styles.css">
+<style>
+  /* 일러스트 속 빈 프로젝션 스크린 안에 신년사 문구를 얹는다 */
+  .screen-quote {
+    position: absolute; left: 660px; top: 130px; width: 1170px; height: 460px;
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    z-index: 2;
+  }
+  .screen-quote p {
+    font-size: 54px; font-weight: 700; line-height: 1.62; color: #2A2A30;
+    letter-spacing: -0.02em; word-break: keep-all;
+  }
+  .screen-quote b { color: var(--coral); }
+</style>
+</head><body>
+<!-- 멘트(말): "올해 초에 다들 이런 거 들으셨죠. 이렇게 AI를 적극 활용해서 혁신하라고는 하는데 —" (다음 장으로) -->
+<section class="slide bleed">
+  <img class="bg" src="assets/situation1-newyear.png" alt="신년사 장면">
+  <div class="screen-quote">
+    <p>"<b>AX</b>로 일하는 방식을 근본부터 바꾸고<br>
+    선제적으로 미래를 준비해, 2026년<br>
+    <b>한 단계 더 도약</b>하는 해로 만들어 갑시다"</p>
+  </div>
+</section>
+</body></html>

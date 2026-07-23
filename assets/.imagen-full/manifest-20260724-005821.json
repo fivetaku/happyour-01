@@ -1,0 +1,14 @@
+{
+  "codex_version": "codex-cli 0.145.0",
+  "feature_flag_state": "true",
+  "intent": "프리미엄 프레젠테이션용 추상 배경. 아주 밝은 순백-미색 그라데이션 위에 오른쪽 하단에서 은은하게 번지는 따뜻한 주황색(#F2662E) 빛 웅덩이 하나, 미세한 종이 질감. 어떤 글자·도형·오브젝트도 없음. 미니멀하고 절제된 고급스러움, 텍스트를 얹을 여백이 왼쪽에 충분할 것",
+  "mode": "G",
+  "aspect": "16:9",
+  "quality": "high",
+  "target_path": "/Users/chulrolee/axwith-lecture/decks/happyour-01/assets/bg-light.png",
+  "prompt_path": "/Users/chulrolee/axwith-lecture/decks/happyour-01/assets/.imagen-full/prompt-20260724-005821.md",
+  "sha1": "3a9abf21504331d3df8f1758358b2ae3c726aa4e",
+  "file_info": "PNG image data, 1672 x 941, 8-bit/color RGB, non-interlaced",
+  "exit_code": 0,
+  "source": "session rollout (/Users/chulrolee/.codex/sessions/2026/07/24/rollout-2026-07-24T00-58-21-019f8fb3-0398-78a2-9bb0-fbcdb2c6bb58.jsonl)"
+}
