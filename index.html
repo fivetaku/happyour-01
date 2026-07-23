@@ -1,40 +1,52 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>AI, 어디서부터 시작해야 할까요? — HAPPYOUR #01</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@latest/dist/web/variable/pretendardvariable.css">
 <style>
-  html,body{margin:0;height:100%;background:#000;overflow:hidden;
-    font-family:Pretendard,-apple-system,BlinkMacSystemFont,sans-serif}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:#0B0B0F;overflow:hidden;
+    font-family:Pretendard,-apple-system,BlinkMacSystemFont,sans-serif;-webkit-text-size-adjust:100%}
   #app{position:fixed;inset:0;display:flex;flex-direction:row}
-  #stage{position:relative;flex:1;display:flex;align-items:center;justify-content:center;min-width:0}
-  iframe{border:0;width:1920px;height:1080px;transform-origin:center;background:#fff;
-    display:none;position:absolute}
+  #stage{position:relative;flex:1;display:flex;align-items:center;justify-content:center;min-width:0;background:#0B0B0F}
+  iframe{border:0;width:1920px;height:1080px;transform-origin:center;background:#fff;display:none;position:absolute}
   iframe.on{display:block}
-  /* 노트 패널 */
-  #notes{display:none;width:32vw;min-width:320px;max-width:560px;background:#14141a;color:#E8E8EC;
-    flex-direction:column;border-left:1px solid #2A2A33}
-  body.notes #notes{display:flex}
-  #nhead{padding:14px 18px;border-bottom:1px solid #2A2A33;display:flex;justify-content:space-between;
+  /* 대본 패널 — 기본 표시 */
+  #notes{display:flex;width:34vw;min-width:330px;max-width:600px;background:#15151C;color:#ECECF1;
+    flex-direction:column;border-left:1px solid #2C2C36}
+  body.hidenotes #notes{display:none}
+  #nhead{padding:13px 16px;border-bottom:1px solid #2C2C36;display:flex;justify-content:space-between;
     align-items:center;font-size:13px;color:#9A9AA6;letter-spacing:.04em;flex:0 0 auto}
-  #nhead b{color:#F2662E;font-size:15px}
-  #nbody{padding:18px 20px 40px;overflow-y:auto;white-space:pre-wrap;word-break:keep-all;
-    line-height:1.72;font-size:16px;flex:1 1 auto;-webkit-overflow-scrolling:touch}
-  #nbody .part{color:#F2662E;font-weight:700}
-  #pageno{position:absolute;right:14px;bottom:10px;color:#8A8A94;font-size:12px;
-    background:rgba(0,0,0,.45);padding:3px 9px;border-radius:10px;pointer-events:none}
-  #hint{position:absolute;left:14px;bottom:10px;color:#8A8A94;font-size:12px;
-    background:rgba(0,0,0,.45);padding:3px 9px;border-radius:10px;pointer-events:none}
-  /* 좁은 화면: 상하 분할 */
+  #nhead b{color:#F2662E;font-size:16px}
+  #nbody{padding:16px 18px 48px;overflow-y:auto;white-space:pre-wrap;word-break:keep-all;
+    line-height:1.75;font-size:16.5px;flex:1 1 auto;-webkit-overflow-scrolling:touch}
+  #nbody .part{color:#F2662E;font-weight:700;margin-bottom:2px}
+  #nbody .cue{color:#8FB7FF}
+  /* 조작 바 */
+  #bar{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:8px;
+    padding:8px 12px;background:linear-gradient(transparent,rgba(0,0,0,.65));pointer-events:none}
+  #bar > *{pointer-events:auto}
+  .btn{appearance:none;border:1px solid #3A3A46;background:rgba(20,20,26,.9);color:#E8E8EC;
+    font:600 14px/1 Pretendard,sans-serif;padding:10px 14px;border-radius:9px;cursor:pointer;
+    min-height:40px;min-width:44px}
+  .btn:active{background:#2A2A34}
+  .btn.acc{border-color:#F2662E;color:#F2662E}
+  #pageno{margin-left:auto;color:#B8B8C2;font-size:13px;background:rgba(0,0,0,.5);
+    padding:8px 11px;border-radius:9px}
   @media (max-width:900px){
     #app{flex-direction:column}
-    body.notes #notes{width:auto;max-width:none;min-width:0;height:46vh;border-left:0;border-top:1px solid #2A2A33}
+    #notes{width:auto;max-width:none;min-width:0;height:44vh;border-left:0;border-top:1px solid #2C2C36}
+    #nbody{font-size:16px}
   }
 </style></head><body>
 <div id="app">
   <div id="stage">
-    <div id="hint">N 대본 · ←/→ 이동</div>
-    <div id="pageno"></div>
+    <div id="bar">
+      <button class="btn" id="prev" aria-label="이전">‹</button>
+      <button class="btn" id="next" aria-label="다음">›</button>
+      <button class="btn acc" id="tog">대본 숨기기</button>
+      <span id="pageno"></span>
+    </div>
   </div>
   <aside id="notes">
     <div id="nhead"><span>발표자 대본</span><b id="nnum"></b></div>
@@ -47,24 +59,24 @@ const N = 14, stage = document.getElementById('stage'), fr = [];
 for (let i = 1; i <= N; i++) {
   const f = document.createElement('iframe');
   f.src = `slide-${String(i).padStart(2,'0')}.html`;
-  f.loading = i <= 2 ? 'eager' : 'lazy';
   stage.appendChild(f); fr.push(f);
 }
 let i = 0;
 function fit(){
   const r = stage.getBoundingClientRect();
-  const s = Math.min(r.width/1920, r.height/1080);
+  const s = Math.min(r.width/1920, (r.height-52)/1080);
   fr.forEach(f => f.style.transform = `scale(${s})`);
 }
 function paint(){
   document.getElementById('pageno').textContent = String(i+1).padStart(2,'0') + ' / ' + N;
   document.getElementById('nnum').textContent = String(i+1).padStart(2,'0');
   const b = document.getElementById('nbody');
-  const txt = NOTES[String(i+1)] || '(이 슬라이드에 배정된 대본이 없습니다)';
   b.innerHTML = '';
-  txt.split('\n').forEach(line => {
+  (NOTES[String(i+1)] || '(대본 없음)').split('\n').forEach(line => {
     const d = document.createElement('div');
-    if (/^【.*】$/.test(line.trim())) d.className = 'part';
+    const t = line.trim();
+    if (/^【.*】$/.test(t)) d.className = 'part';
+    else if (/^▸/.test(t)) d.className = 'cue';
     d.textContent = line;
     b.appendChild(d);
   });
@@ -76,15 +88,23 @@ function go(n){
   location.hash = 'p'+(i+1);
   paint();
 }
+function toggleNotes(){
+  document.body.classList.toggle('hidenotes');
+  document.getElementById('tog').textContent =
+    document.body.classList.contains('hidenotes') ? '대본 보기' : '대본 숨기기';
+  fit();
+}
+document.getElementById('prev').onclick = e => { e.stopPropagation(); go(i-1); };
+document.getElementById('next').onclick = e => { e.stopPropagation(); go(i+1); };
+document.getElementById('tog').onclick  = e => { e.stopPropagation(); toggleNotes(); };
 addEventListener('resize', fit);
 addEventListener('keydown', e => {
   if (['ArrowRight',' ','PageDown'].includes(e.key)) { go(i+1); e.preventDefault(); }
   if (['ArrowLeft','PageUp'].includes(e.key)) { go(i-1); e.preventDefault(); }
   if (e.key === 'Home') go(0);
   if (e.key === 'End') go(N-1);
-  if (e.key === 'n' || e.key === 'N') { document.body.classList.toggle('notes'); fit(); }
+  if (e.key === 'n' || e.key === 'N') toggleNotes();
 });
-stage.addEventListener('click', e => e.shiftKey ? go(i-1) : go(i+1));
 new ResizeObserver(fit).observe(stage);
 fit();
 const m = location.hash.match(/p(\d+)/); go(m ? +m[1]-1 : 0);
